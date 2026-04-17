@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARFRAME — МЕГАГАЙД 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@400;500;600;700;800;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#080C14;
+  --bg2:#0D1420;
+  --card:#111927;
+  --card2:#162030;
+  --border:#1E3050;
+  --accent:#00D4FF;
+  --accent2:#4DFFD2;
+  --gold:#FFD700;
+  --red:#FF4444;
+  --orange:#FF8C00;
+  --green:#00E676;
+  --purple:#B06EFF;
+  --text:#E8F4FF;
+  --muted:#6A8BAA;
+  --sidebar-w:260px;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+  position:fixed;top:0;left:0;height:100vh;
+  overflow-y:auto;z-index:100;
+  padding:0 0 2rem;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border)}
+
+.sidebar-logo{
+  padding:1.5rem 1.25rem 1rem;
+  border-bottom:1px solid var(--border);
+  margin-bottom:0.5rem;
+}
+.sidebar-logo .game-title{
+  font-family:'Rajdhani',sans-serif;
+  font-size:22px;font-weight:700;
+  color:var(--accent);letter-spacing:3px;
+  text-transform:uppercase;
+}
+.sidebar-logo .guide-sub{
+  font-size:11px;color:var(--muted);
+  letter-spacing:1px;margin-top:2px;
+}
+
+.nav-section{padding:0.75rem 1.25rem 0.25rem}
+.nav-section-title{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.nav-link{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:8px;
+  color:var(--muted);font-size:13px;font-weight:500;
+  text-decoration:none;
+  transition:all 0.2s;cursor:pointer;
+  border:none;background:none;width:100%;text-align:left;
+}
+.nav-link:hover{background:var(--card2);color:var(--text)}
+.nav-link.active{background:rgba(0,212,255,0.12);color:var(--accent)}
+.nav-link .nav-ico{font-size:14px;width:20px;text-align:center;flex-shrink:0}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-w);flex:1;max-width:900px;padding:0}
+
+/* HERO */
+.hero{
+  background:linear-gradient(160deg,#0A1428 0%,#071020 40%,#0D0A20 100%);
+  border-bottom:1px solid var(--border);
+  padding:3rem 2.5rem 2.5rem;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(0,212,255,0.08) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-50px;left:200px;
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(77,255,210,0.05) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,212,255,0.12);
+  border:1px solid rgba(0,212,255,0.3);
+  border-radius:4px;
+  padding:4px 12px;
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  color:var(--accent);text-transform:uppercase;
+  margin-bottom:1.25rem;
+}
+.hero h1{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(36px,5vw,58px);
+  font-weight:700;line-height:1;
+  color:#fff;margin-bottom:0.5rem;
+  letter-spacing:2px;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{font-size:15px;color:var(--muted);margin-bottom:2rem;line-height:1.6;max-width:600px}
+
+.hero-stats{display:flex;flex-wrap:wrap;gap:1rem}
+.hstat{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);border-radius:10px;
+  padding:0.75rem 1.25rem;text-align:center;
+}
+.hstat-val{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:var(--accent);display:block}
+.hstat-lbl{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+
+/* SECTIONS */
+.section{padding:2.5rem 2.5rem 0;scroll-margin-top:20px}
+.section-head{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:1.5rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+.section-num{
+  font-family:'Rajdhani',sans-serif;font-size:40px;font-weight:700;
+  color:rgba(0,212,255,0.25);line-height:1;flex-shrink:0;
+}
+.section-title{font-size:22px;font-weight:800;color:#fff;letter-spacing:0.5px}
+
+/* CARDS */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem;margin-bottom:12px;
+}
+.card-tag{
+  font-size:10px;font-weight:700;letter-spacing:1.5px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:8px;
+}
+.card p,.card li{font-size:14px;color:#C8DDEF;line-height:1.75}
+.card ul,.card ol{padding-left:1.2rem}
+.card li{margin-bottom:5px}
+.card strong{color:#fff;font-weight:700}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+
+/* HIGHLIGHT BOX */
+.hl{
+  border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+  padding:12px 16px;background:rgba(0,212,255,0.06);margin-bottom:12px;
+}
+.hl p{font-size:14px;color:#C8DDEF;line-height:1.75}
+.hl strong{color:var(--accent)}
+.hl.gold{border-color:var(--gold);background:rgba(255,215,0,0.06)}
+.hl.gold strong{color:var(--gold)}
+.hl.green{border-color:var(--green);background:rgba(0,230,118,0.06)}
+.hl.green strong{color:var(--green)}
+.hl.red{border-color:var(--red);background:rgba(255,68,68,0.06)}
+.hl.red strong{color:var(--red)}
+.hl.purple{border-color:var(--purple);background:rgba(176,110,255,0.06)}
+.hl.purple strong{color:var(--purple)}
+
+/* STAT CARDS */
+.stat-card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center}
+.stat-val{font-family:'Rajdhani',sans-serif;font-size:30px;font-weight:700;color:var(--accent);display:block}
+.stat-lbl{font-size:11px;color:var(--muted);display:block;margin-top:2px;line-height:1.5}
+
+/* SECRET CARDS */
+.secret{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:10px;padding:12px 16px;
+  display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;
+}
+.secret-n{
+  font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;
+  color:rgba(0,212,255,0.2);flex-shrink:0;line-height:1;margin-top:2px;
+}
+.secret-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px}
+.secret-text{font-size:13px;color:var(--muted);line-height:1.7}
+.secret-text strong{color:var(--text)}
+
+/* WARNING / OK */
+.warn{
+  background:#1A0808;border:1px solid rgba(255,68,68,0.3);
+  border-radius:10px;padding:12px 16px;margin-bottom:8px;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.warn-ico{color:var(--red);flex-shrink:0;font-size:16px;margin-top:2px}
+.warn-text{font-size:13px;color:#CCC;line-height:1.7}
+.warn-text strong{color:var(--red)}
+
+.ok{
+  background:#081A0F;border:1px solid rgba(0,230,118,0.3);
+  border-radius:10px;padding:12px 16px;margin-bottom:8px;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.ok-ico{color:var(--green);flex-shrink:0;font-size:16px;margin-top:2px}
+.ok-text{font-size:13px;color:#CCC;line-height:1.7}
+.ok-text strong{color:var(--green)}
+
+/* FRAME CARD */
+.frame-card{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem;margin-bottom:10px;
+  position:relative;overflow:hidden;
+}
+.frame-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.fc-excal::before{background:linear-gradient(90deg,#FF8C00,#FFD700)}
+.fc-mag::before{background:linear-gradient(90deg,#B06EFF,#00D4FF)}
+.fc-volt::before{background:linear-gradient(90deg,#FFD700,#FFFFFF)}
+.fc-rhino::before{background:linear-gradient(90deg,#888,#CCC)}
+.fc-mesa::before{background:linear-gradient(90deg,#FF4444,#FF8C00)}
+.fc-saryn::before{background:linear-gradient(90deg,#00E676,#4DFFD2)}
+
+.frame-name{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:2px}
+.frame-role{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.frame-tip{font-size:13px;color:#C8DDEF;line-height:1.7;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.frame-tip strong{color:var(--accent2)}
+
+/* PROGRESS BAR */
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bar-lbl{font-size:11px;color:var(--muted);width:80px;flex-shrink:0}
+.bar-track{flex:1;height:5px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;border-radius:10px}
+.bar-val{font-size:11px;font-weight:700;color:#fff;width:30px;text-align:right;flex-shrink:0}
+
+/* STEPS TABLE */
+.steps-table{width:100%;border-collapse:collapse;font-size:13px}
+.steps-table th{
+  text-align:left;padding:8px 12px;
+  font-size:10px;font-weight:700;letter-spacing:1px;
+  color:var(--muted);text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+}
+.steps-table td{padding:9px 12px;border-bottom:1px solid rgba(30,48,80,0.5);color:#C8DDEF;vertical-align:top}
+.steps-table tr:last-child td{border-bottom:none}
+.steps-table .num{color:var(--accent);font-weight:700;font-family:'Rajdhani',sans-serif;font-size:16px}
+
+/* BADGE */
+.badge{
+  display:inline-block;font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:4px;
+}
+.badge-blue{background:rgba(0,212,255,0.15);color:var(--accent);border:1px solid rgba(0,212,255,0.3)}
+.badge-gold{background:rgba(255,215,0,0.15);color:var(--gold);border:1px solid rgba(255,215,0,0.3)}
+.badge-green{background:rgba(0,230,118,0.15);color:var(--green);border:1px solid rgba(0,230,118,0.3)}
+.badge-red{background:rgba(255,68,68,0.15);color:var(--red);border:1px solid rgba(255,68,68,0.3)}
+.badge-purple{background:rgba(176,110,255,0.15);color:var(--purple);border:1px solid rgba(176,110,255,0.3)}
+
+/* ROADMAP */
+.roadmap{position:relative;padding-left:52px}
+.roadmap::before{
+  content:'';position:absolute;left:17px;top:8px;bottom:8px;
+  width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),var(--purple));
+}
+.rm-item{position:relative;margin-bottom:20px}
+.rm-dot{
+  position:absolute;left:-52px;top:0;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--bg2);border:2px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:var(--accent);
+}
+.rm-label{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;margin-bottom:3px}
+.rm-text{font-size:13px;color:var(--muted);line-height:1.7}
+.rm-text strong{color:var(--text)}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:2.5rem 2.5rem 0}
+
+/* FOOTER */
+.guide-footer{
+  margin:2.5rem 2.5rem 3rem;
+  background:linear-gradient(135deg,var(--card),var(--card2));
+  border:1px solid var(--border);border-radius:14px;
+  padding:1.5rem;text-align:center;
+}
+.guide-footer h3{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:8px}
+.guide-footer p{font-size:13px;color:var(--muted);line-height:1.8}
+.guide-footer strong{color:var(--accent)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform 0.3s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .hero,.section,.divider{padding-left:1.25rem;padding-right:1.25rem}
+  .section{padding-top:2rem}
+  .guide-footer{margin:1.5rem 1.25rem 2rem}
+  .mob-menu-btn{display:flex}
+}
+
+.mob-menu-btn{
+  display:none;position:fixed;top:1rem;right:1rem;z-index:200;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:8px;padding:8px 12px;cursor:pointer;
+  color:var(--accent);font-size:18px;
+}
+
+/* QUICK REF */
+.qref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.qref-item{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:8px;padding:10px 12px;
+}
+.qref-term{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:3px}
+.qref-def{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* COMBO TABLE */
+.dmg-table{width:100%;border-collapse:collapse;font-size:12px}
+.dmg-table th{padding:7px 10px;text-align:left;font-size:10px;letter-spacing:1px;color:var(--muted);border-bottom:1px solid var(--border);text-transform:uppercase}
+.dmg-table td{padding:7px 10px;border-bottom:1px solid rgba(30,48,80,0.4);color:#C8DDEF;vertical-align:middle}
+.dmg-table tr:last-child td{border-bottom:none}
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="game-title">WARFRAME</div>
+    <div class="guide-sub">МЕГАГАЙД · ВЕРСИЯ 2026</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Навигация</div>
+    <a class="nav-link" href="#basics"><span class="nav-ico">🎮</span> Старт и основы</a>
+    <a class="nav-link" href="#frames"><span class="nav-ico">⚔️</span> Лучшие фреймы</a>
+    <a class="nav-link" href="#mods"><span class="nav-ico">🔧</span> Система модов</a>
+    <a class="nav-link" href="#platinum"><span class="nav-ico">💎</span> Фарм платины</a>
+    <a class="nav-link" href="#farming"><span class="nav-ico">🌾</span> Фарм ресурсов</a>
+    <a class="nav-link" href="#secrets"><span class="nav-ico">🔐</span> Секреты и фишки</a>
+    <a class="nav-link" href="#mastery"><span class="nav-ico">🏆</span> Mastery Rank</a>
+    <a class="nav-link" href="#mistakes"><span class="nav-ico">⚠️</span> Типичные ошибки</a>
+    <a class="nav-link" href="#roadmap"><span class="nav-ico">📈</span> Роадмап новичка</a>
+    <a class="nav-link" href="#endgame"><span class="nav-ico">💀</span> Эндгейм</a>
+  </div>
+</nav>
+
+<button class="mob-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">⚡ TENNO · АКТУАЛЬНО 2026</div>
+    <h1>WARFRAME<br><span>МЕГАГАЙД</span></h1>
+    <p class="hero-sub">Всё что нужно знать — от первого запуска до Steel Path. Секреты, фишки, фарм платины, лучшие фреймы и подводные камни, о которых молчат.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-val">10</span><span class="hstat-lbl">разделов</span></div>
+      <div class="hstat"><span class="hstat-val">50+</span><span class="hstat-lbl">фишек и секретов</span></div>
+      <div class="hstat"><span class="hstat-val">0₽</span><span class="hstat-lbl">без доната</span></div>
+      <div class="hstat"><span class="hstat-val">2026</span><span class="hstat-lbl">актуально</span></div>
+    </div>
+  </div>
+
+  <!-- 01 BASICS -->
+  <div class="section" id="basics">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <span class="section-title">🎮 Старт и основы</span>
+    </div>
+
+    <div class="hl">
+      <p><strong>Главная правда о Warframe:</strong> игра намеренно плохо объясняет свои системы. За первый час на тебя падают моды, реликвии, Основатель, платина, синдикаты, звёздная карта и ещё десяток систем. Не пытайся понять всё сразу — это марафон, не спринт.</p>
+    </div>
+
+    <div class="grid3">
+      <div class="stat-card"><span class="stat-val">50</span><span class="stat-lbl">стартовых платины — трать только на слоты</span></div>
+      <div class="stat-card"><span class="stat-val">30</span><span class="stat-lbl">максимальный ранг фрейма и оружия</span></div>
+      <div class="stat-card"><span class="stat-val">4</span><span class="stat-lbl">способности у каждого фрейма</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Первые 5 шагов — обязательно</div>
+      <table class="steps-table">
+        <tr><td class="num">1</td><td><strong>Трать 50 стартовых платин правильно.</strong> 20 плат — слот под фрейм, 12 плат — 2 слота под оружие. Не трать на косметику, ресурсы или форму — это грубейшая ошибка новичков.</td></tr>
+        <tr><td class="num">2</td><td><strong>Пройди Vor's Prize.</strong> Это обязательный туториал — он открывает Void Fissures (реликвии), которые нужны для всего дальнейшего.</td></tr>
+        <tr><td class="num">3</td><td><strong>Не продавай ничего за кредиты.</strong> Prime-части, реликвии, моды — всё это потенциальная платина. Продавай другим игрокам, не игре.</td></tr>
+        <tr><td class="num">4</td><td><strong>Фокусируйся на Звёздной Карте.</strong> Открывай узлы последовательно. Всё остальное — синдикаты, Дувири, открытые миры — подождёт.</td></tr>
+        <tr><td class="num">5</td><td><strong>Ставь Orokin Reactor / Catalyst сразу</strong> на основной фрейм и оружие — они удваивают вместимость для модов. Без них ты слабый вдвое.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Ключевые понятия — выучи сразу</div>
+      <div class="qref-grid">
+        <div class="qref-item"><div class="qref-term">Affinity (Опыт)</div><div class="qref-def">Аналог XP. Прокачивает фрейм и оружие до ранга 30.</div></div>
+        <div class="qref-item"><div class="qref-term">Foundry (Основатель)</div><div class="qref-def">Крафт фреймов и оружия из чертежей. Требует времени — до 72ч.</div></div>
+        <div class="qref-item"><div class="qref-term">Endo</div><div class="qref-def">Валюта для прокачки (ранжирования) модов. Фармится с врагов и миссий.</div></div>
+        <div class="qref-item"><div class="qref-term">Relics (Реликвии)</div><div class="qref-def">Контейнеры с Prime-частями. Раскрываются в Void Fissure миссиях.</div></div>
+        <div class="qref-item"><div class="qref-term">Void Traces</div><div class="qref-def">Улучшают реликвии до Radiant для лучшего шанса на редкую часть.</div></div>
+        <div class="qref-item"><div class="qref-term">Forma</div><div class="qref-def">Меняет полярность слота мода. Сбрасывает ранг на 0, но открывает мощные сборки.</div></div>
+        <div class="qref-item"><div class="qref-term">Steel Path</div><div class="qref-def">Хард-мод. Враги в 2.5 раза толще. Доступен после закрытия всей Звёздной Карты.</div></div>
+        <div class="qref-item"><div class="qref-term">Mastery Rank (MR)</div><div class="qref-def">Твой общий уровень. Повышается за ранжирование фреймов, оружия, компаньонов.</div></div>
+        <div class="qref-item"><div class="qref-term">Nightwave</div><div class="qref-def">Сезонный боевой пропуск с заданиями. Лучший источник Orokin Reactor/Catalyst бесплатно.</div></div>
+        <div class="qref-item"><div class="qref-term">Arcane</div><div class="qref-def">Мощные пассивные улучшения. Вставляются в шлем фрейма или оружие. Эндгейм-обязательны.</div></div>
+        <div class="qref-item"><div class="qref-term">Exilus Slot</div><div class="qref-def">Дополнительный слот для утилитарных модов. Нужен Exilus Adapter для активации.</div></div>
+        <div class="qref-item"><div class="qref-term">Polarity (Полярность)</div><div class="qref-def">Символ на слоте мода. Совпадение полярности = мод стоит вдвое дешевле.</div></div>
+      </div>
+    </div>
+
+    <div class="hl gold">
+      <p><strong>Лайфхак с Foundry:</strong> Строй предметы заранее, даже если нет слотов в инвентаре. Готовый предмет можно оставить в Foundry до тех пор, пока не освободится слот — он не пропадёт. Так ты устраняешь простой ожидания крафта.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 02 FRAMES -->
+  <div class="section" id="frames">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <span class="section-title">⚔️ Лучшие фреймы — с чего начать</span>
+    </div>
+
+    <div class="hl">
+      <p><strong>Выбор стартового фрейма:</strong> не переживай — любой из трёх стартовых (Excalibur, Mag, Volt) рабочий. Их можно сфармить позже. Важнее не фрейм, а понимание системы модов.</p>
+    </div>
+
+    <div class="frame-card fc-rhino">
+      <div class="frame-name">Rhino <span class="badge badge-green">Топ для новичков</span></div>
+      <div class="frame-role">Танк · Поддержка · Универсал</div>
+      <div class="bar-row"><span class="bar-lbl">Живучесть</span><div class="bar-track"><div class="bar-fill" style="width:95%;background:#00E676"></div></div><span class="bar-val">95%</span></div>
+      <div class="bar-row"><span class="bar-lbl">Урон</span><div class="bar-track"><div class="bar-fill" style="width:65%;background:#FF8C00"></div></div><span class="bar-val">65%</span></div>
+      <div class="bar-row"><span class="bar-lbl">Сложность</span><div class="bar-track"><div class="bar-fill" style="width:15%;background:#888"></div></div><span class="bar-val">15%</span></div>
+      <p style="font-size:13px;color:#C8DDEF;margin-top:10px">Iron Skin поглощает огромный урон — идеально для обучения. Roar даёт пассивный баф урона всей команде. Фармится у Вора'Кур на Марсе.</p>
+      <div class="frame-tip"><strong>Секрет:</strong> Кастуй Iron Skin в Void-миссиях рядом с Void-фissure — тогда щит поглощает и Void-урон. Также Rhino Stomp останавливает время для врагов и даёт команде свободно добивать их.</div>
+    </div>
+
+    <div class="frame-card fc-excal">
+      <div class="frame-name">Excalibur <span class="badge badge-blue">Стартовый выбор</span></div>
+      <div class="frame-role">Ближний бой · Мобильность</div>
+      <div class="bar-row"><span class="bar-lbl">Живучесть</span><div class="bar-track"><div class="bar-fill" style="width:55%;background:#00E676"></div></div><span class="bar-val">55%</span></div>
+      <div class="bar-row"><span class="bar-lbl">Урон</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:#FF8C00"></div></div><span class="bar-val">80%</span></div>
+      <div class="bar-row"><span class="bar-lbl">Сложность</span><div class="bar-track"><div class="bar-fill" style="width:25%;background:#888"></div></div><span class="bar-val">25%</span></div>
+      <p style="font-size:13px;color:#C8DDEF;margin-top:10px">Простой и понятный фрейм. Exalted Blade — мощный энергетический меч, хорошо справляется в ранней игре. Slash Dash даёт хорошую мобильность.</p>
+      <div class="frame-tip"><strong>Секрет:</strong> Umbral версия Excalibur (из квеста «The Sacrifice») — одна из сильнейших в игре. Не крафти War из Broken War пока у тебя нет двух копий — тебе нужна и та и другая.</div>
+    </div>
+
+    <div class="frame-card fc-mag">
+      <div class="frame-name">Mag <span class="badge badge-purple">Лучший стартер по мнению ветеранов</span></div>
+      <div class="frame-role">Контроль толпы · Масштабирование</div>
+      <div class="bar-row"><span class="bar-lbl">Живучесть</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:#00E676"></div></div><span class="bar-val">40%</span></div>
+      <div class="bar-row"><span class="bar-lbl">Урон</span><div class="bar-track"><div class="bar-fill" style="width:85%;background:#FF8C00"></div></div><span class="bar-val">85%</span></div>
+      <div class="bar-row"><span class="bar-lbl">Сложность</span><div class="bar-track"><div class="bar-fill" style="width:35%;background:#888"></div></div><span class="bar-val">35%</span></div>
+      <p style="font-size:13px;color:#C8DDEF;margin-top:10px">Ветераны советуют Mag потому что её способности отлично масштабируются с модами и работают в мид-гейме. Pull собирает врагов, Crush наносит огромный урон щитам.</p>
+      <div class="frame-tip"><strong>Секрет:</strong> Magnetize (2-я способность) + высокоскорострельное оружие = один из лучших синглтаргет damage loops в ранней игре. Снаряды удерживаются внутри пузыря нанося многократный урон.</div>
+    </div>
+
+    <div class="frame-card fc-mesa">
+      <div class="frame-name">Mesa <span class="badge badge-gold">Мета для фарма</span></div>
+      <div class="frame-role">Урон · AoE · Фарм</div>
+      <div class="bar-row"><span class="bar-lbl">Живучесть</span><div class="bar-track"><div class="bar-fill" style="width:60%;background:#00E676"></div></div><span class="bar-val">60%</span></div>
+      <div class="bar-row"><span class="bar-lbl">Урон</span><div class="bar-track"><div class="bar-fill" style="width:98%;background:#FF8C00"></div></div><span class="bar-val">98%</span></div>
+      <div class="bar-row"><span class="bar-lbl">Сложность</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:#888"></div></div><span class="bar-val">30%</span></div>
+      <p style="font-size:13px;color:#C8DDEF;margin-top:10px">Peacemaker (4-я) — автоматические пистолеты наносящие безумный урон в AoE. Используется для Defense, Interception и фарм-раннов. Фармится на Mutalist Alad V, Eris.</p>
+      <div class="frame-tip"><strong>Секрет:</strong> Shatter Shield (3-я способность) отражает 95% входящего урона от пуль — это делает Mesa практически неуязвимой к стрелковому оружию. Всегда держи её активной.</div>
+    </div>
+
+    <div class="frame-card fc-saryn">
+      <div class="frame-name">Saryn <span class="badge badge-gold">Мета урон</span></div>
+      <div class="frame-role">Яды · AoE · Бесконечные миссии</div>
+      <div class="bar-row"><span class="bar-lbl">Живучесть</span><div class="bar-track"><div class="bar-fill" style="width:70%;background:#00E676"></div></div><span class="bar-val">70%</span></div>
+      <div class="bar-row"><span class="bar-lbl">Урон</span><div class="bar-track"><div class="bar-fill" style="width:99%;background:#FF8C00"></div></div><span class="bar-val">99%</span></div>
+      <div class="bar-row"><span class="bar-lbl">Сложность</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:#888"></div></div><span class="bar-val">50%</span></div>
+      <p style="font-size:13px;color:#C8DDEF;margin-top:10px">Spores распространяются от врага к врагу — один заражённый очищает всю комнату. Лучший фрейм для Survival, Interception, Defense. Фармится на Кланке-Кланке Немезиде.</p>
+      <div class="frame-tip"><strong>Секрет:</strong> Spores + Miasma + Molt = идеальная комбо-петля. Распыли Spores на нескольких врагов, активируй Miasma для взрыва урона, используй Molt как приманку. Ключевые моды: Power Strength + Range.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 03 MODS -->
+  <div class="section" id="mods">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <span class="section-title">🔧 Система модов — главное</span>
+    </div>
+
+    <div class="hl red">
+      <p><strong>Правило №1:</strong> прокачанный мод на базовом оружии СИЛЬНЕЕ, чем непрокачанный мод на топовом оружии. Сначала прокачай 5–7 ключевых модов — потом думай о новом оружии.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Обязательные моды для фреймов — приоритет 1</div>
+      <table class="steps-table">
+        <tr><th>Мод</th><th>Эффект</th><th>Где взять</th></tr>
+        <tr><td><strong>Vitality</strong></td><td>+440% здоровья на макс ранге. Обязателен для большинства билдов.</td><td>Дроп с врагов, торговля</td></tr>
+        <tr><td><strong>Redirection</strong></td><td>+440% щитов. Полезен для фреймов со слабым хп.</td><td>Дроп с врагов</td></tr>
+        <tr><td><strong>Steel Fiber</strong></td><td>+110% брони. Критично для танков (Rhino, Inaros).</td><td>Дроп с врагов, торговля</td></tr>
+        <tr><td><strong>Flow</strong></td><td>Максимальная энергия +150%. Больше кастов способностей.</td><td>Тайники Void, торговля</td></tr>
+        <tr><td><strong>Streamline</strong></td><td>-30% стоимости способностей по энергии.</td><td>Дроп с Corrupted врагов</td></tr>
+        <tr><td><strong>Continuity</strong></td><td>+30% длительности способностей. Нужен для большинства билдов.</td><td>Дроп с врагов</td></tr>
+        <tr><td><strong>Stretch</strong></td><td>+45% радиуса способностей. Для AoE фреймов критично.</td><td>Дроп с врагов</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Обязательные моды для оружия — приоритет 1</div>
+      <table class="steps-table">
+        <tr><th>Мод</th><th>Эффект</th><th>Примечание</th></tr>
+        <tr><td><strong>Serration</strong></td><td>+165% базового урона на макс ранге. Первый приоритет для любого оружия.</td><td>Дроп с врагов, торговля</td></tr>
+        <tr><td><strong>Split Chamber</strong></td><td>+90% шанс двойного выстрела. Фактически удваивает урон.</td><td>Дроп с врагов, торговля</td></tr>
+        <tr><td><strong>Point Strike</strong></td><td>+150% крит шанс. Основа для крит-билдов.</td><td>Дроп с врагов</td></tr>
+        <tr><td><strong>Vital Sense</strong></td><td>+120% крит множитель. Пара к Point Strike.</td><td>Дроп с врагов</td></tr>
+        <tr><td><strong>Pressure Point</strong></td><td>+165% базового урона для оружия ближнего боя.</td><td>Дроп с врагов</td></tr>
+      </table>
+    </div>
+
+    <div class="hl gold">
+      <p><strong>Правило полярностей:</strong> если мод и слот имеют одинаковый символ (полярность) — мод стоит вдвое дешевле в вместимости. Используй Forma чтобы добавлять нужные полярности. <strong>Это ключ к мощным эндгейм-билдам.</strong></p>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Комбинации стихийного урона — обязательно знай</div>
+      <p style="margin-bottom:10px;color:var(--muted)">Комбинируя два элемента ты создаёшь новый тип урона. Это важно против разных фракций:</p>
+      <table class="dmg-table">
+        <tr><th>Стихия 1</th><th>Стихия 2</th><th>Результат</th><th>Эффективно против</th></tr>
+        <tr><td>🔥 Жар</td><td>❄️ Холод</td><td><span class="badge badge-purple">Взрыв</span></td><td>Всех врагов (оглушение)</td></tr>
+        <tr><td>🔥 Жар</td><td>⚡ Электро</td><td><span class="badge badge-gold">Радиация</span></td><td>Corrupted, Alloy Armor</td></tr>
+        <tr><td>☠️ Яд</td><td>⚡ Электро</td><td><span class="badge badge-green">Коррозия</span></td><td>Гринир, снимает броню</td></tr>
+        <tr><td>☠️ Яд</td><td>🔥 Жар</td><td><span class="badge badge-red">Газ</span></td><td>Corpus без брони</td></tr>
+        <tr><td>❄️ Холод</td><td>⚡ Электро</td><td><span class="badge badge-blue">Магнит</span></td><td>Corpus со щитами</td></tr>
+        <tr><td>☠️ Яд</td><td>❄️ Холод</td><td>Вирус</td><td>Плоть, снижает макс HP</td></tr>
+      </table>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">!</span>
+      <div>
+        <div class="secret-title">Elemental мод vs Physical мод — почему разница огромна</div>
+        <div class="secret-text">Стихийные моды (Toxin, Electric, Cold, Heat) масштабируются от <strong>полного базового урона</strong> оружия. Физические моды (Impact, Puncture, Slash) — только от своего физического типа. Поэтому стихийные моды дают значительно больший прирост в большинстве случаев.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 04 PLATINUM -->
+  <div class="section" id="platinum">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <span class="section-title">💎 Фарм платины без доната</span>
+    </div>
+
+    <div class="hl green">
+      <p><strong>Главное открытие:</strong> Warframe — полностью бесплатная игра. Платину можно получить торгуя с другими игроками. Всё, что стоит реальных денег, доступно через фарм и торговлю.</p>
+    </div>
+
+    <div class="grid3">
+      <div class="stat-card"><span class="stat-val">5–50</span><span class="stat-lbl">платин за Prime-часть в зависимости от редкости</span></div>
+      <div class="stat-card"><span class="stat-val">5–15</span><span class="stat-lbl">платин за Corrupted мод (стабильный доход)</span></div>
+      <div class="stat-card"><span class="stat-val">75%</span><span class="stat-lbl">скидки на платину случайно появляются у каждого игрока</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">5 источников платины — от лёгкого к сложному</div>
+      <table class="steps-table">
+        <tr><td class="num">1</td><td><strong>Prime-части из реликвий.</strong> Запускай Void Fissure миссии, раскрывай реликвии, продавай Prime-части другим игрокам. Особенно ценны части из «запечатанного хранилища» (Vaulted прайм-фреймы). Capture и Exterminate — самые быстрые миссии для фарма реликвий.</td></tr>
+        <tr><td class="num">2</td><td><strong>Corrupted моды из хранилищ Void.</strong> Запускай Vault-раны в Orokin Void тайлах — в секретных комнатах лежат Corrupted моды ценой 5–15 платин каждый. Стабильный и предсказуемый доход.</td></tr>
+        <tr><td class="num">3</td><td><strong>Syndicate моды (дубликаты).</strong> Вступи в синдикат, набирай Standing, покупай уникальные моды. Дубликаты продавай игрокам — каждый стоит 10–35 платин. Пассивный доход пока играешь.</td></tr>
+        <tr><td class="num">4</td><td><strong>Riven моды.</strong> Редкие моды с рандомными характеристиками. Цена варьируется от 20 до тысяч платин в зависимости от характеристик и популярности оружия. Требуют опыта в понимании рынка.</td></tr>
+        <tr><td class="num">5</td><td><strong>Arcane из Eidolon-рейдов.</strong> Ночные рейды на Земле (Равнина Эйдолонов) дают ценнейшие Arcane. Arcane Energize, Grace и Barrier стоят десятки и сотни платин каждый.</td></tr>
+      </table>
+    </div>
+
+    <div class="hl red">
+      <p><strong>Никогда не используй торговый чат (/trade)</strong> для продажи — он полон мошенников и заниженных предложений. Используй внутриигровую систему торговли в Маро'с Базаре на Марканте или доджо клана. Всегда проверяй актуальные цены перед любой сделкой.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Как правильно торговать — пошагово</div>
+      <ol style="padding-left:1.2rem">
+        <li style="margin-bottom:8px;font-size:14px;color:#C8DDEF"><strong>Проверь цену</strong> на предмет у других игроков — смотри что предлагают в /trade чате или спроси в клане</li>
+        <li style="margin-bottom:8px;font-size:14px;color:#C8DDEF"><strong>Зайди в Маро'с Базар</strong> (Marcante в Солярис Объединённых) или в доджо клана — только там работает торговля</li>
+        <li style="margin-bottom:8px;font-size:14px;color:#C8DDEF"><strong>Ставь цену чуть ниже рынка</strong> — так продаётся быстрее. Не ставь слишком низко — это подозрительно</li>
+        <li style="margin-bottom:8px;font-size:14px;color:#C8DDEF"><strong>Никогда не принимай первое предложение</strong> если оно кажется заниженным. Лучше подождать покупателя</li>
+        <li style="font-size:14px;color:#C8DDEF"><strong>Следи за Vaulted контентом</strong> — когда прайм-фрейм уходит в хранилище, цена на его части резко растёт</li>
+      </ol>
+    </div>
+
+    <div class="hl gold">
+      <p><strong>Секрет скидок:</strong> у каждого игрока периодически появляется персональная скидка на покупку платины (25%, 50%, 75%). 75% скидка — редкий подарок, но она появляется. Многие ветераны ждут именно её перед первой покупкой. Скидка видна в Платиновом разделе магазина.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 05 FARMING -->
+  <div class="section" id="farming">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <span class="section-title">🌾 Фарм ресурсов — правильно и быстро</span>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Где фармить ключевые ресурсы</div>
+      <table class="dmg-table">
+        <tr><th>Ресурс</th><th>Где фармить</th><th>Зачем нужен</th></tr>
+        <tr><td><strong>Ferrite</strong></td><td>Земля, Меркурий, Марс, Нептун</td><td>Крафт компонентов фреймов</td></tr>
+        <tr><td><strong>Plastids</strong></td><td>Сатурн, Уран, Плутон, Фобос</td><td>Крафт, поздняя игра</td></tr>
+        <tr><td><strong>Neurodes</strong></td><td>Земля, Эрида, Lua (Луна)</td><td>Крафт большинства фреймов</td></tr>
+        <tr><td><strong>Nano Spores</strong></td><td>Сатурн, Нептун, Эрида, Демос</td><td>Крафт и расходники</td></tr>
+        <tr><td><strong>Oxium</strong></td><td>Миссии Corpus с Oxium Osprey</td><td>Archwing и крафт</td></tr>
+        <tr><td><strong>Tellurium</strong></td><td>Арсенальные миссии Axi Fissure</td><td>Archwing компоненты</td></tr>
+        <tr><td><strong>Argon Crystal</strong></td><td>Void тайлы</td><td>Разлагается за 8ч — крафти сразу!</td></tr>
+        <tr><td><strong>Endo</strong></td><td>Arbitrations, Ayatan Sculptures, Sorties</td><td>Прокачка модов</td></tr>
+      </table>
+    </div>
+
+    <div class="hl red">
+      <p><strong>ВАЖНО про Argon Crystal:</strong> этот ресурс разлагается в инвентаре! Через 8 реального времени половина кристаллов исчезает. Фарми их непосредственно перед крафтом — не заранее.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Быстрые стратегии фарма ресурсов</div>
+      <ul>
+        <li><strong>Capture-миссии</strong> — самые быстрые (1–2 минуты). Идеально для фарма реликвий и ресурсов планеты</li>
+        <li><strong>Survival миссии</strong> — активируй Life Support станции только ниже 70%, не раньше. Тянуть можно очень долго для бесконечных наград</li>
+        <li><strong>Nekros + Desecrate</strong> — его способность добавляет шанс дополнительного дропа с каждого трупа. Фарм-ран с Некросом даёт на 30–50% больше ресурсов</li>
+        <li><strong>Hydroid + Pilfering Swarm</strong> — аугмент увеличивает дроп из Tentacle Swarm. Лучший фрейм для фарма боссов с ценными дропами</li>
+        <li><strong>Companion Vacuum/Fetch</strong> — ставь на компаньона мод Vacuum (Sentinel) или Fetch (зверь) — они автоматически подбирают дроп. Без этого ты теряешь сотни ресурсов!</li>
+      </ul>
+    </div>
+
+    <div class="hl">
+      <p><strong>Фишка с Endo:</strong> Ayatan Sculptures (статуэтки, которые находишь в миссиях) дают огромное количество Endo. Вставь в них Ayatan Stars перед обменом у Маро на Марканте — это увеличивает ценность в 3–4 раза. Без звёзд статуэтки стоят копейки.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 06 SECRETS -->
+  <div class="section" id="secrets">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <span class="section-title">🔐 Секреты и скрытые механики</span>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">01</span>
+      <div>
+        <div class="secret-title">Музыкальная головоломка на Lua — бесплатная Forma и Octavia</div>
+        <div class="secret-text">На Луне (Lua) случайно появляется секретная комната «Консерватория». Нажми переключатель — запомни последовательность нот — повтори наступив на плиты в том же порядке. <strong>Награда: гарантированный чертёж Octavia Chassis и шанс получить готовую Forma.</strong> Лучший способ фармить: Capture-миссии на Lua (быстро, без Сентиентов).</div>
+      </div>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">02</span>
+      <div>
+        <div class="secret-title">Halls of Ascension — секретные комнаты Lua с уникальными Drift-модами</div>
+        <div class="secret-text">На Lua также есть 7 «Залов Вознесения» — скрытые испытания на паркур, скорость и командную работу. <strong>Drift-моды выпадают ТОЛЬКО из этих комнат — их нельзя получить больше нигде в игре</strong> (только купить у других игроков). Включают: Power Drift, Cunning Drift, Agility Drift, Endurance Drift, Fortitude Drift, Coaction Drift, Vigilante Supplies.</div>
+      </div>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">03</span>
+      <div>
+        <div class="secret-title">Сканирование Кавата — лучшее место</div>
+        <div class="secret-text">Для создания Кавата нужны Kavat Genetic Codes. Лучшее место их получить — <strong>квест «Sands of Inaros»</strong>, второй визит в гробницу. Там спавнится много Кватов — сканируй их все. Если у тебя есть Resource Booster активируй его перед этим. <strong>Квест проходится только ОДИН РАЗ — не пропусти эту возможность!</strong></div>
+      </div>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">04</span>
+      <div>
+        <div class="secret-title">Готовый предмет в Foundry — секретный инвентарь</div>
+        <div class="secret-text">Если у тебя нет свободного слота — <strong>не забирай предмет из Foundry</strong>. Он будет ждать там сколько угодно. Строй новые предметы заранее и забирай когда появится слот. Это устраняет простой в крафте и позволяет не платить платину за лишние слоты.</div>
+      </div>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">05</span>
+      <div>
+        <div class="secret-title">Команда /unstuck — выход из любой ловушки</div>
+        <div class="secret-text">Застрял в текстуре или трубе на Lua? Введи в чат <strong>/unstuck</strong> — персонаж телепортируется в безопасное место. Работает в большинстве ситуаций. Отдельный лайфхак: на Lua в Agility Test если тебя поймала труба — попроси союзника добраться до того же места в испытании, это откроет трубу.</div>
+      </div>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">06</span>
+      <div>
+        <div class="secret-title">Паркур-ускорение — движение профи</div>
+        <div class="secret-text">Warframe имеет продвинутую систему паркура. <strong>Bullet Jump → Aim Glide → Wall Latch → Wall Jump</strong> — эта цепочка позволяет перемещаться через огромные карты за секунды. Скоростные фреймы: Volt, Nova, Gauss, Wisp, Nezha, Titania. Но даже без них правильный паркур быстрее любого спринта.</div>
+      </div>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">07</span>
+      <div>
+        <div class="secret-title">Сентиенты адаптируются — бей разным уроном</div>
+        <div class="secret-text">Сентиенти на Lua адаптируются к типу урона которым ты их бьёшь — и становятся <strong>на 95% устойчивы к этому типу</strong>. Решение: иметь несколько типов урона в загрузке ИЛИ использовать Void-урон (способность оператора) чтобы сбросить их резистентность. Void-урон всегда эффективен против Сентиентов.</div>
+      </div>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">08</span>
+      <div>
+        <div class="secret-title">Сохрани Broken War — не крафти сразу</div>
+        <div class="secret-text">После квеста «The Second Dream» ты получишь Broken War. <strong>Не крафти из него War пока не получишь ВТОРОЙ Broken War.</strong> Тебе нужны оба — один для War, второй остаётся как Broken War. Это разные оружия и каждое имеет свою ценность.</div>
+      </div>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">09</span>
+      <div>
+        <div class="secret-title">Nightwave — главный источник бесплатных катализаторов</div>
+        <div class="secret-text">Nightwave — сезонный пропуск с бесплатными наградами. <strong>Orokin Reactor и Orokin Catalyst в Nightwave магазине — приоритет номер один.</strong> Каждый стоит по 75 Nightwave Cred. Они удваивают вместимость фрейма/оружия — это огромный буст мощности абсолютно бесплатно.</div>
+      </div>
+    </div>
+
+    <div class="secret">
+      <span class="secret-n">10</span>
+      <div>
+        <div class="secret-title">Стойки (Stance) для оружия ближнего боя — скрытые мультипликаторы</div>
+        <div class="secret-text">Stance-моды добавляют новые комбо к оружию ближнего боя. Важный секрет: <strong>многие комбо-атаки имеют скрытые мультипликаторы урона и гарантированные статус-эффекты</strong> — они не указаны в описании. Ветераны заучивают конкретные атаки в комбо потому что они наносят в 3–5 раз больше урона чем обычный удар.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 07 MASTERY -->
+  <div class="section" id="mastery">
+    <div class="section-head">
+      <span class="section-num">07</span>
+      <span class="section-title">🏆 Mastery Rank — как качать быстро</span>
+    </div>
+
+    <div class="hl">
+      <p><strong>Mastery Rank (MR)</strong> повышается когда ты доводишь фреймы, оружие и компаньонов до ранга 30 впервые. Один предмет = один раз. <strong>Ранг 30 на уже прокачанном оружии не даёт повторный опыт</strong> — нужны новые предметы.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Зачем нужен высокий MR — бонусы</div>
+      <ul>
+        <li>Доступ к оружию с ограничением по MR (многие лучшие оружия — MR 8–14)</li>
+        <li>Увеличенный лимит торговли в день (+1 сделка за каждый ранг)</li>
+        <li>Mastery Rank тест при каждом повышении — готовься заранее</li>
+        <li>Более высокий ранг открывает больше синдикатов и функций</li>
+        <li>MR 2 требуется для торговли вообще</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-tag">Стратегия быстрого роста MR</div>
+      <table class="steps-table">
+        <tr><td class="num">1</td><td><strong>Крафти дешёвое оружие для прокачки.</strong> Skana, Braton, MK1-Paris, Lato — базовое оружие из магазина за кредиты. Доведи до ранга 30 каждое.</td></tr>
+        <tr><td class="num">2</td><td><strong>Прокачивай всё что находишь.</strong> Даже если оружие слабое — доведи до 30 ради Mastery. Потом можно продать.</td></tr>
+        <tr><td class="num">3</td><td><strong>Арchwing оружие и фреймы.</strong> Многие забывают — они тоже дают Mastery. Арchwing-миссии обязательны.</td></tr>
+        <tr><td class="num">4</td><td><strong>Компаньоны (Sentinel и звери).</strong> Каждый компаньон и его оружие даёт отдельный опыт. Не игнорируй их.</td></tr>
+        <tr><td class="num">5</td><td><strong>Railjack оружие и компоненты</strong> (поздняя игра) — отдельный источник Mastery опыта.</td></tr>
+      </table>
+    </div>
+
+    <div class="hl gold">
+      <p><strong>Главный лайфхак MR:</strong> если провалил Mastery Rank тест — подожди 24 часа перед повторной попыткой. Практикуй тест в режиме «Симуляция» (доступен прямо перед сдачей) сколько угодно раз — он бесплатный и без кулдауна.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 08 MISTAKES -->
+  <div class="section" id="mistakes">
+    <div class="section-head">
+      <span class="section-num">08</span>
+      <span class="section-title">⚠️ Типичные ошибки — не повторяй</span>
+    </div>
+
+    <div class="warn">
+      <span class="warn-ico">✗</span>
+      <div class="warn-text"><strong>Тратишь 50 стартовых платин на косметику или ресурсы.</strong> Единственное правильное вложение — 1 слот фрейма (20 плат) и 2–4 слота оружия (12–24 плата). Без слотов ты будешь удалять нафармленные вещи.</div>
+    </div>
+
+    <div class="warn">
+      <span class="warn-ico">✗</span>
+      <div class="warn-text"><strong>Продаёшь Prime-части игре за кредиты.</strong> Кредиты фармятся легко. Платина — нет. Любая Prime-часть стоит реальной платины у других игроков. Никогда не продавай Prime за кредиты.</div>
+    </div>
+
+    <div class="warn">
+      <span class="warn-ico">✗</span>
+      <div class="warn-text"><strong>Не ставишь Orokin Reactor/Catalyst на основной фрейм.</strong> Без него у тебя половина вместимости для модов — ты буквально вдвое слабее. Получи их из Nightwave прежде всего.</div>
+    </div>
+
+    <div class="warn">
+      <span class="warn-ico">✗</span>
+      <div class="warn-text"><strong>Пытаешься делать всё сразу.</strong> Открытые миры, синдикаты, Railjack, Duviri — не трогай это пока не пройдёшь основные квесты и не закроешь Звёздную Карту. Фокус на главном.</div>
+    </div>
+
+    <div class="warn">
+      <span class="warn-ico">✗</span>
+      <div class="warn-text"><strong>Не берёшь компаньона с Vacuum/Fetch.</strong> Без этого мода весь дроп остаётся на полу и ты его теряешь. Это одни из самых важных модов в игре.</div>
+    </div>
+
+    <div class="warn">
+      <span class="warn-ico">✗</span>
+      <div class="warn-text"><strong>Крафтишь War сразу из первого Broken War.</strong> Смотри раздел Секреты — тебе нужны два Broken War. Один для War, второй остаётся.</div>
+    </div>
+
+    <div class="warn">
+      <span class="warn-ico">✗</span>
+      <div class="warn-text"><strong>Игноришь Argon Crystal decay.</strong> Этот ресурс разлагается за 8 часов реального времени. Фарми его только непосредственно перед крафтом.</div>
+    </div>
+
+    <div class="warn">
+      <span class="warn-ico">✗</span>
+      <div class="warn-text"><strong>Меняешь слишком много фреймов/оружия.</strong> Концентрируй ресурсы на 1–2 основных сетах. 10 слабо модифицированных фреймов хуже чем 2 полностью прокачанных.</div>
+    </div>
+
+    <div class="ok">
+      <span class="ok-ico">✓</span>
+      <div class="ok-text"><strong>Правильный путь:</strong> сначала слоты, потом Reactor/Catalyst на основной фрейм, потом 5–7 ключевых модов прокачай до максимума, потом Звёздная Карта, потом торговля. Всё остальное — потом.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 09 ROADMAP -->
+  <div class="section" id="roadmap">
+    <div class="section-head">
+      <span class="section-num">09</span>
+      <span class="section-title">📈 Роадмап новичка — по неделям</span>
+    </div>
+
+    <div class="roadmap">
+      <div class="rm-item">
+        <div class="rm-dot">1</div>
+        <div class="rm-label">Неделя 1 — Фундамент</div>
+        <div class="rm-text">Трать стартовые платины на слоты. Пройди <strong>Vor's Prize</strong>. Выбери стартовый фрейм. Получи Orokin Reactor через Nightwave. Начинай закрывать Звёздную Карту с Земли. Изучи базовую систему модов.</div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-dot">2</div>
+        <div class="rm-label">Неделя 2 — Моды и торговля</div>
+        <div class="rm-text">Прокачай <strong>Serration, Vitality, Flow</strong> до максимального ранга. Пройди <strong>The Second Dream</strong> (важный сюжетный квест). Начни собирать Prime-части через Void Fissure. Попробуй первую торговлю.</div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-dot">3</div>
+        <div class="rm-label">Неделя 3 — Прогресс карты</div>
+        <div class="rm-text">Закрывай узлы Звёздной Карты до Юпитера. Попробуй <strong>Sortie</strong> задания (если MR достаточно). Вступи в первый синдикат. Начни фармить Rhino или выбранный фрейм.</div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-dot">4</div>
+        <div class="rm-label">Неделя 4 — Среднее игры</div>
+        <div class="rm-text">Пройди <strong>The War Within</strong> и <strong>Chains of Harrow</strong>. Попробуй <strong>Lua-миссии</strong> и ищи музыкальную головоломку. Изучи систему Forma и начни оптимизировать билд основного фрейма. Набери 50–100 платин через торговлю.</div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-dot">5+</div>
+        <div class="rm-label">Месяц 2+ — Поздняя игра</div>
+        <div class="rm-text">Закрой <strong>всю Звёздную Карту</strong> и разблокируй Steel Path. Попробуй Eidolon-рейды для Arcane. Изучи <strong>Arbitration</strong> для Endo фарма. Начни собирать топ-фреймы: Saryn, Mesa, Wisp. Открой <strong>Railjack и Duviri</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 10 ENDGAME -->
+  <div class="section" id="endgame">
+    <div class="section-head">
+      <span class="section-num">10</span>
+      <span class="section-title">💀 Эндгейм — что делать когда всё открыто</span>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-tag">Steel Path</div>
+        <p>Хард-мод с врагами +100 уровня. Открывается после закрытия всей карты. Уникальная валюта <strong>Steel Essence</strong> за ежедневные испытания и фарм. На Steel Path нужны полностью оптимизированные билды.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Arbitrations</div>
+        <p>Endless-миссии с повышенной сложностью. Лучший источник <strong>Endo</strong> и редких мод-аугментов. Требуют закрытой Звёздной Карты. Смерть в одиночку = конец миссии.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Eidolon Hunts</div>
+        <p>Ночные рейды на Равнине Эйдолонов (Земля). Источник <strong>Arcane</strong> — самых ценных усилений в игре. Аркан Energize и Grace — приоритет. Требует команды и специфического оборудования.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Sorties</div>
+        <p>Ежедневные 3-миссии с усложнёнными условиями. Дают <strong>случайные rewards</strong> включая Riven-моды. Быстрый ежедневный контент для опытных игроков.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Railjack</div>
+        <p>Космические миссии на собственном корабле. Открывает <strong>уникальные ресурсы</strong>, оружие и компоненты. Можно играть соло или с командой.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Duviri Paradox</div>
+        <p>Roguelite режим с рандомными сборками. <strong>Уникальные Incarnon Genesis</strong> адаптеры — трансформируют обычное оружие в мощнейшее. Один из лучших эндгейм-активностей 2025–2026.</p>
+      </div>
+    </div>
+
+    <div class="hl purple">
+      <p><strong>Incarnon Genesis — что это:</strong> особые адаптеры из Duviri Paradox, которые трансформируют базовые оружия (включая стартовые Braton, Lato, Skana) в мощнейшее эндгейм оружие. <strong>Не продавай стартовое оружие</strong> — оно может стать твоим лучшим оружием в игре через Incarnon.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="guide-footer">
+    <h3>TENNO — ТЫ ГОТОВ</h3>
+    <p>
+      Warframe — это тысячи часов контента. Не спеши.<br>
+      <strong>Слоты → Reactor/Catalyst → Ключевые моды → Звёздная Карта → Торговля</strong><br><br>
+      Сообщество Warframe — одно из лучших в игровой индустрии.<br>
+      Не стесняйся спрашивать в чате — Tenno всегда помогут новичку.<br><br>
+      <strong>Добро пожаловать в Происхождение-систему. ⚡</strong>
+    </p>
+  </div>
+
+</main>
+
+<script>
+const links = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('.section');
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector('.nav-link[href="#'+e.target.id+'"]');
+      if(active) active.classList.add('active');
+    }
+  });
+},{threshold:0.3});
+
+sections.forEach(s => obs.observe(s));
+
+links.forEach(l => {
+  l.addEventListener('click', () => {
+    document.getElementById('sidebar').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
